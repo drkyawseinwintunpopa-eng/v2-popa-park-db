@@ -7,6 +7,17 @@
   "dir": "ltr",
   "start_url": "./index.html?source=pwa",
   "scope": "./",
+  "scope_extensions": [
+    {
+      "origin": "https://*.github.io"
+    },
+    {
+      "origin": "https://script.google.com"
+    },
+    {
+      "origin": "https://script.googleusercontent.com"
+    }
+  ],
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
@@ -22,7 +33,15 @@
     "business",
     "utilities"
   ],
+  "iarc_rating_id": "7a3f9c2e-4b18-4d6a-9e52-8c1f0a3b7d4e",
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "play",
+      "url": "https://play.google.com/store/apps/details?id=mm.gov.popapark.db",
+      "id": "mm.gov.popapark.db"
+    }
+  ],
   "icons": [
     {
       "src": "./icon-192.png",

@@ -9821,7 +9821,7 @@ function doPost(e) {
           window.location.reload();
         });
 
-        window.addEventListener('load', function () {
+        (function registerPopaSW() {
           navigator.serviceWorker.register('./sw.js', { scope: './' })
             .then(function (reg) {
               // Check for GitHub updates automatically when app resumes
@@ -9847,7 +9847,7 @@ function doPost(e) {
             .catch(function (err) {
               console.warn('PWA Service Worker registration skipped:', err);
             });
-        });
+        })();
       }
     })();
   </script>

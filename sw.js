@@ -1,15 +1,15 @@
 /**
- * Popa Mountain Park Database System — GitHub Pages & PWA Service Worker (v3.1.0)
+ * Popa Mountain Park Database System — GitHub Pages & PWA Service Worker (v4.0.0)
  *
- * 1. SW-1: App Shell Precacher (HTML pages, manifest, offline fallback, icons)
- * 2. SW-2: Static Assets & Fonts Cache Worker (Stale-While-Revalidate for fonts/CSS/CDN)
- * 3. SW-3: Dynamic HTML & Navigation Worker (Network-First with Offline Fallback)
+ * 1. SW-1: App Shell Precacher (HTML pages, start_url, manifest, icons, offline fallback)
+ * 2. SW-2: Static Assets & Fonts Cache Worker (Stale-While-Revalidate with Offline Fallback)
+ * 3. SW-3: Dynamic HTML & Navigation Worker (Network-First with Guaranteed HTTP 200 Cache Fallback)
  * 4. SW-4: AD_Db_Sync Background Sync Queue Worker (IndexedDB offline POST replay)
  * 5. SW-5: Periodic Version & Auto-Update Worker (Cache invalidation & client notification)
  * 6. SW-6: Deadline Alert & Push Notification Worker (Scheduled reminders & deep-link open)
  */
 
-const SW_VERSION = 'popa-gh-pwa-v3.4.0';
+const SW_VERSION = 'popa-gh-pwa-v4.0.0';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
@@ -17,17 +17,47 @@ const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 const APP_SHELL_URLS = [
   './',
   './index.html',
+  './index.html?source=pwa',
   './01_Main.html',
   './02_Admin.html',
   './03_Operations.html',
   './04_Finance.html',
   './offline.html',
   './manifest.webmanifest',
+  './manifest.json',
   './pwa-register.js',
   './icon-192.png',
   './icon-512.png',
-  './icon.svg'
+  './icon-maskable-512.png',
+  './apple-touch-icon.png',
+  './icon.svg',
+  './screenshot-wide.png',
+  './screenshot-mobile.png',
+  './popa-status-widget.json',
+  './popa-status-data.json'
 ];
+
+const INLINE_OFFLINE_HTML = `<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ပုပ္ပားတောင်ဥယျာဉ် - Offline Mode</title>
+  <style>
+    body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#042f24;color:#ecfdf5;font-family:sans-serif;text-align:center;padding:24px;}
+    .box{max-width:420px;background:#064e3b;border:1px solid #f59e0b;border-radius:16px;padding:24px;}
+    a{display:inline-block;margin:8px;padding:10px 18px;background:#f59e0b;color:#022c22;font-weight:700;border-radius:8px;text-decoration:none;}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ပုပ္ပားတောင်ဥယျာဉ် ဒေတာဘေ့စ်စနစ် (Offline)</h2>
+    <p>အင်တာနက် ပြတ်တောက်နေသော်လည်း သိမ်းဆည်းထားသော စနစ်ကို ဆက်လက်အသုံးပြုနိုင်ပါသည်။</p>
+    <a href="./index.html">ပင်မစာမျက်နှာ</a>
+    <a href="./01_Main.html">AD-Main</a>
+  </div>
+</body>
+</html>`;
 
 /* -------------------------------------------------------------------------
  * SW-4 Helper: IndexedDB Offline Queue for AD_Db_Sync Requests
@@ -103,18 +133,23 @@ async function flushOfflineSyncQueue() {
 }
 
 /* -------------------------------------------------------------------------
- * SW-1: Install & App Shell Precaching
+ * SW-1: Install & Parallel App Shell Precaching
  * ------------------------------------------------------------------------- */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
-      for (const url of APP_SHELL_URLS) {
-        try {
-          await cache.add(url);
-        } catch (_) {
-          // Skip files not yet uploaded to GitHub Pages
-        }
-      }
+      await Promise.allSettled(
+        APP_SHELL_URLS.map(async (url) => {
+          try {
+            const resp = await fetch(url, { cache: 'reload' });
+            if (resp && resp.ok) {
+              await cache.put(url, resp);
+            }
+          } catch (_) {
+            // Skip unavailable optional URLs
+          }
+        })
+      );
     }).then(() => self.skipWaiting())
   );
 });
@@ -134,7 +169,7 @@ self.addEventListener('activate', (event) => {
 });
 
 /* -------------------------------------------------------------------------
- * SW-2, SW-3 & SW-4: Fetch Interception
+ * SW-2, SW-3 & SW-4: Fetch Interception with Guaranteed Offline Responses
  * ------------------------------------------------------------------------- */
 self.addEventListener('fetch', (event) => {
   const req = event.request;
@@ -163,8 +198,8 @@ self.addEventListener('fetch', (event) => {
 
   if (req.method !== 'GET') return;
 
-  // SW-3: HTML Navigation -> Network-First with Offline Fallback
-  if (req.mode === 'navigate' || url.pathname.endsWith('.html')) {
+  // SW-3: HTML Navigation -> Network-First with Guaranteed Cache / HTTP 200 Fallback
+  if (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/')) {
     event.respondWith((async () => {
       try {
         const networkResp = await fetch(req);
@@ -174,36 +209,62 @@ self.addEventListener('fetch', (event) => {
         }
         return networkResp;
       } catch (_) {
-        const cached = await caches.match(req, { ignoreSearch: true });
-        return cached || caches.match('./index.html') || caches.match('./offline.html');
+        const exactMatch = await caches.match(req);
+        if (exactMatch) return exactMatch;
+
+        const ignoreSearchMatch = await caches.match(req, { ignoreSearch: true });
+        if (ignoreSearchMatch) return ignoreSearchMatch;
+
+        const indexMatch = await caches.match('./index.html');
+        if (indexMatch) return indexMatch;
+
+        const rootMatch = await caches.match('./');
+        if (rootMatch) return rootMatch;
+
+        const offlinePageMatch = await caches.match('./offline.html');
+        if (offlinePageMatch) return offlinePageMatch;
+
+        return new Response(INLINE_OFFLINE_HTML, {
+          status: 200,
+          headers: { 'Content-Type': 'text/html; charset=utf-8' }
+        });
       }
     })());
     return;
   }
 
-  // SW-2: Google Fonts, Tailwind CDN & Static Assets -> Stale-While-Revalidate
+  // SW-2: Google Fonts, Tailwind CDN & Static Assets -> Stale-While-Revalidate + Safe Offline Fallback
   const isStaticAsset =
     url.hostname.includes('fonts.googleapis.com') ||
     url.hostname.includes('fonts.gstatic.com') ||
     url.hostname.includes('cdn.tailwindcss.com') ||
-    /\.(css|js|png|jpg|jpeg|svg|webp|woff2?)$/i.test(url.pathname);
+    /\.(css|js|png|jpg|jpeg|svg|webp|woff2?|webmanifest|json)$/i.test(url.pathname);
 
   if (isStaticAsset) {
     event.respondWith((async () => {
       const cache = await caches.open(STATIC_CACHE);
-      const cached = await cache.match(req);
-      const fetchPromise = fetch(req).then((resp) => {
+      const cached = (await cache.match(req)) || (await caches.match(req, { ignoreSearch: true }));
+      const networkFetch = fetch(req).then((resp) => {
         if (resp && (resp.ok || resp.type === 'opaque')) {
           cache.put(req, resp.clone());
         }
         return resp;
-      }).catch(() => cached);
-      return cached || fetchPromise;
+      }).catch(() => null);
+
+      if (cached) {
+        event.waitUntil(networkFetch);
+        return cached;
+      }
+
+      const fresh = await networkFetch;
+      if (fresh) return fresh;
+
+      return new Response('', { status: 200, statusText: 'Offline Cached Fallback' });
     })());
     return;
   }
 
-  // Runtime fallback
+  // Runtime fallback for any other GET request
   event.respondWith((async () => {
     try {
       const resp = await fetch(req);
@@ -213,7 +274,8 @@ self.addEventListener('fetch', (event) => {
       }
       return resp;
     } catch (_) {
-      return caches.match(req);
+      const cached = await caches.match(req);
+      return cached || new Response('', { status: 200, statusText: 'Offline' });
     }
   })());
 });
