@@ -10,6 +10,7 @@
   "display": "standalone",
   "display_override": [
     "window-controls-overlay",
+    "tabbed",
     "standalone",
     "minimal-ui"
   ],
@@ -40,12 +41,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
-    },
-    {
-      "src": "./icons/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any"
     }
   ],
   "screenshots": [
@@ -74,7 +69,8 @@
         {
           "src": "./icons/icon-192.png",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
         }
       ]
     },
@@ -87,7 +83,8 @@
         {
           "src": "./icons/icon-192.png",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
         }
       ]
     },
@@ -100,7 +97,8 @@
         {
           "src": "./icons/icon-192.png",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
         }
       ]
     },
@@ -113,7 +111,8 @@
         {
           "src": "./icons/icon-192.png",
           "sizes": "192x192",
-          "type": "image/png"
+          "type": "image/png",
+          "purpose": "any"
         }
       ]
     }
@@ -185,6 +184,7 @@
         {
           "src": "./screenshots/screenshot-wide.png",
           "sizes": "1280x720",
+          "type": "image/png",
           "label": "Popa Mountain Park Dashboard"
         }
       ],

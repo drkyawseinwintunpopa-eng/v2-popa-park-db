@@ -1,38 +1,22 @@
-# GitHub Pages တွင် တင်ပြီး PWA / Android App (App Capabilities 9/9) ထုတ်ယူနည်း လမ်းညွှန်
+# GitHub Pages PWA Setup & PWABuilder Fix Guide
 
-ဤ ZIP ဖိုင်ထဲတွင် **PWABuilder App Capabilities (9) ခု အပြည့်အစုံ** ပါဝင်ပြီး သင်၏ HTML ဖိုင်များ (`index.html`, `01_Main.html`, `02_Admin.html`, `03_Operations.html`, `04_Finance.html`) နှင့် တိုက်ရိုက် ချိတ်ဆက်နိုင်ရန် အဆင်သင့် ပြင်ဆင်ပေးထားပါသည်။
+## ၁။ PWABuilder တွင် ပြခဲ့သော Error နှင့် Warning များ ပြင်ဆင်ပြီးပုံ
+- **Icon Links, Types & Sizes Errors (Red 3 + Yellow 3):** `icons/` ဖိုလ်ဒါထဲရှိ `icon-192.png` (192x192 PNG), `icon-512.png` (512x512 PNG), `icon-maskable-512.png` (512x512 PNG), `apple-touch-icon.png` (180x180 PNG) တို့ကို `manifest.webmanifest` နှင့် `shortcuts` ထဲတွင် အရွယ်အစား/ဖိုင်အမျိုးအစား အတိအကျ ချိတ်ဆက်ထားပါသည်။
+- **Screenshots Warning (Yellow 1):** Desktop (`screenshots/screenshot-wide.png` - 1280x720) နှင့် Mobile (`screenshots/screenshot-mobile.png` - 540x960) နှစ်မျိုးလုံး ထည့်သွင်းထားပါသည်။
+- **Blue-Ticked App Capabilities အားလုံး ထည့်သွင်းပြီး:**
+  1. `shortcuts` (Shortcuts)
+  2. `file_handlers` (File Handlers)
+  3. `launch_handler` (Launch Handler)
+  4. `protocol_handlers` (Protocol Handlers)
+  5. `share_target` (Share Target)
+  6. `widgets` (Widgets + `./widgets/*.json`)
+  7. `edge_side_panel` (Edge Side Panel)
+  8. `display_override` (`window-controls-overlay` + `tabbed`) & `tab_strip` (Tabbed Display)
+  9. `note_taking` (Note Taking)
 
----
-
-## ၁။ ပါဝင်သော App Capabilities (9) ခု
-1. **App Shortcuts (`shortcuts`)** — App Icon ကို ဖိနှိပ်ရုံဖြင့် ပင်မ၊ စီမံ၊ လုပ်ငန်း၊ ငွေစာရင်း စာမျက်နှာများသို့ တိုက်ရိုက်ဝင်ရောက်နိုင်ခြင်း
-2. **Share Target (`share_target`)** — အခြား App များမှ စာသား/လင့်ခ်များကို ဤ App ထဲသို့ တိုက်ရိုက် Share ပို့နိုင်ခြင်း
-3. **Protocol Handlers (`protocol_handlers`)** — `web+popapark://` Custom Link များဖြင့် App ကို တိုက်ရိုက်ဖွင့်နိုင်ခြင်း
-4. **File Handlers (`file_handlers`)** — `.json`, `.csv`, `.xlsx` ဒေတာဘေ့စ်ဖိုင်များကို ဤ App ဖြင့် တိုက်ရိုက်ဖွင့်နိုင်ခြင်း
-5. **Launch Handler (`launch_handler`)** — App ကို ထပ်ခါတလဲလဲ Window အသစ်မပွင့်စေဘဲ ရှိပြီးသား Window တွင် စနစ်တကျ ဖွင့်ပေးခြင်း (`focus-existing`)
-6. **Edge Side Panel (`edge_side_panel`)** — Desktop Browser ဘေးဘက် Panel တွင် တွဲဖက်အသုံးပြုနိုင်ခြင်း
-7. **Note Taking (`note_taking`)** — Quick Note အသစ်ဖန်တီးမှု စနစ် ချိတ်ဆက်ထားခြင်း
-8. **Widgets (`widgets`)** — OS / Desktop Widget အတွက် Adaptive Card Template နှင့် Data ပါဝင်ခြင်း
-9. **Link Handling & Window Controls Overlay (`handle_links`, `display_override`, `tab_strip`)** — Link များကို App အတွင်း၌သာ ဖွင့်ပေးခြင်းနှင့် Standalone App Bar စနစ်
-
----
-
-## ၂။ GitHub Repository ထဲသို့ Upload တင်နည်း (HTML ဖိုင်များ ပြန်ပြင်ရန် မလိုပါ)
-သင်၏ HTML ဖိုင် ၅ ခု (`index.html`, `01_Main.html`, `02_Admin.html`, `03_Operations.html`, `04_Finance.html`) ထဲတွင် `<link rel="manifest" href="./manifest.webmanifest" />` နှင့် `./sw.js` ကုဒ်များ ထည့်သွင်းပြီးသား ဖြစ်ပါသည်။
-
-ထို့ကြောင့် ဤ ZIP ဖိုင်ကို ဖြည် (Extract) ပြီး ရရှိလာသော အောက်ပါ ဖိုင်နှင့် ဖိုလ်ဒါ အားလုံးကို GitHub Repository ၏ **ပင်မနေရာ (Root)** ထဲသို့ Upload တင်၍ အစားထိုးလိုက်ရုံသာ ဖြစ်ပါသည်—
-- `.nojekyll`
-- `manifest.webmanifest` (နှင့် `manifest.json`)
-- `sw.js`
-- `pwa-register.js`
-- `offline.html`
-- `icons/` ဖိုလ်ဒါ (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon.svg`, `apple-touch-icon.png`)
-- `screenshots/` ဖိုလ်ဒါ (`screenshot-wide.png`, `screenshot-mobile.png`)
-- `widgets/` ဖိုလ်ဒါ (`popa-status-widget.json`, `popa-status-data.json`)
-- `.well-known/` ဖိုလ်ဒါ (`assetlinks.json`)
-
----
-
-## ၃။ PWABuilder တွင် ပြန်လည်စစ်ဆေးခြင်း
-1. GitHub Pages တွင် Update ဖြစ်သွားပြီး ၁ မိနစ်ခန့်အကြာတွင် [https://www.pwabuilder.com](https://www.pwabuilder.com) သို့ သွားပါ။
-2. သင်၏ GitHub Pages URL ကို ထည့်ပြီး **Start** နှိပ်ပါက **App Capabilities (9/9)** အပြည့်အစုံ ပါဝင်ကြောင်း စစ်ဆေးတွေ့ရှိရပါမည်။
+## ၂။ GitHub Repository ထဲသို့ ဖိုလ်ဒါများ မပျောက်အောင် Upload တင်နည်း (အရေးကြီးပါသည်)
+GitHub Web မှ **Upload files** နှိပ်ရာတွင် ဖိုင်တစ်ခုချင်းစီ ရွေးပါက `icons/` ဖိုလ်ဒါ မပါဘဲ Root ထဲသို့ ရောက်သွားတတ်ပါသည်။ ထိုသို့ဖြစ်ပါက Icon Link Error ပြန်တက်ပါမည်။
+- **နည်းလမ်း (က) — Drag & Drop ဖြင့် တင်ခြင်း (အလွယ်ဆုံး):**
+  ZIP ဖိုင်ကို ဖြည်ပြီး ရလာသော ဖိုင်နှင့် ဖိုလ်ဒါအားလုံး (`icons`, `screenshots`, `widgets`, `.well-known`, `manifest.webmanifest`, `manifest.json`, `sw.js`, `pwa-register.js`, `offline.html`, `.nojekyll`) ကို **Select All (Ctrl+A)** လုပ်ပြီး GitHub Upload စာမျက်နှာပေါ်သို့ **ဆွဲထည့် (Drag & Drop)** လိုက်ပါ။ GitHub က `icons/icon-192.png` စသဖြင့် ဖိုလ်ဒါလမ်းကြောင်းအတိုင်း အလိုအလျောက် တင်ပေးပါမည်။
+- **နည်းလမ်း (ခ) — Browser တွင် စစ်ဆေးခြင်း:**
+  GitHub Pages Deploy ပြီးပါက `https://<username>.github.io/<repo>/icons/icon-192.png` ကို Browser တွင် ဖွင့်ကြည့်ပါ။ ပုံပေါ်လာပါက PWABuilder တွင် Error လုံးဝမရှိဘဲ Green Check ဖြစ်သွားပါမည်။
