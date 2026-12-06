@@ -9,7 +9,7 @@
  * 6. SW-6: Deadline Alert & Push Notification Worker (Scheduled reminders & deep-link open)
  */
 
-const SW_VERSION = 'popa-gh-pwa-v3.5.0';
+const SW_VERSION = 'popa-gh-pwa-v3.4.0';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
@@ -26,7 +26,7 @@ const APP_SHELL_URLS = [
   './pwa-register.js',
   './icon-192.png',
   './icon-512.png',
-  './icons/icon.svg'
+  './icon.svg'
 ];
 
 /* -------------------------------------------------------------------------
