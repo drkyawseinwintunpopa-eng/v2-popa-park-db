@@ -1,0 +1,87 @@
+{
+  "id": "./index.html",
+  "name": "ပုပ္ပားတောင်ဥယျာဉ် - ဒေတာဘေ့စ်စနစ်",
+  "short_name": "Popa Park DB",
+  "description": "ပုပ္ပားတောင်ဥယျာဉ် ဥယျာဉ်အုပ်ချုပ်ရေးမှူးရုံး နေ့စဉ်လုပ်ငန်းစောင့်ကြည့်ကြီးကြပ်မှုနှင့် ဌာနစိတ်ဒေတာဘေ့စ်စနစ်",
+  "lang": "my",
+  "dir": "ltr",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["window-controls-overlay", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#042f24",
+  "theme_color": "#064e3b",
+  "categories": ["productivity", "business", "utilities"],
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ပင်မဒေတာဘေ့စ် (AD-Main)",
+      "short_name": "ပင်မစနစ်",
+      "description": "ပင်မကြီးကြပ်မှုနှင့် ဒေတာဘေ့စ်ဗဟိုချက်",
+      "url": "./01_Main_2.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "စီမံဌာနစိတ် (Admin)",
+      "short_name": "စီမံ",
+      "description": "စီမံဌာနစိတ် လုပ်ငန်းနှင့် ဒေတာဘေ့စ်",
+      "url": "./02_Admin_2.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "လုပ်ငန်းဌာနစိတ် (Operations)",
+      "short_name": "လုပ်ငန်း",
+      "description": "လုပ်ငန်းဌာနစိတ်နှင့် GIS စနစ်",
+      "url": "./03_Operations_2.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    },
+    {
+      "name": "ငွေစာရင်းဌာနစိတ် (Finance)",
+      "short_name": "ငွေစာရင်း",
+      "description": "ငွေစာရင်းဌာနစိတ် ဘဏ္ဍာရေးစနစ်",
+      "url": "./04_Finance_2.html",
+      "icons": [{ "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png" }]
+    }
+  ],
+  "share_target": {
+    "action": "./01_Main_2.html",
+    "method": "GET",
+    "params": {
+      "title": "shared_title",
+      "text": "shared_text",
+      "url": "shared_url"
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+popapark",
+      "url": "./01_Main_2.html?action=%s"
+    }
+  ]
+}
