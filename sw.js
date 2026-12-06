@@ -1,40 +1,27 @@
 /**
- * Popa Mountain Park Database System — GitHub Pages & PWA Service Worker (v4.0.0)
+ * Popa Mountain Park Database System — GitHub Pages & PWA Service Worker (v4.2.0)
  *
- * 1. SW-1: App Shell Precacher (HTML pages, start_url, manifest, icons, offline fallback)
+ * 1. SW-1: Entry App Shell Precacher (start_url, index.html, offline.html, manifest, icon)
  * 2. SW-2: Static Assets & Fonts Cache Worker (Stale-While-Revalidate with Offline Fallback)
- * 3. SW-3: Dynamic HTML & Navigation Worker (Network-First with Guaranteed HTTP 200 Cache Fallback)
+ * 3. SW-3: Dynamic HTML & Navigation Worker (Network-First + Auto-Cache All Visited Sections)
  * 4. SW-4: AD_Db_Sync Background Sync Queue Worker (IndexedDB offline POST replay)
  * 5. SW-5: Periodic Version & Auto-Update Worker (Cache invalidation & client notification)
  * 6. SW-6: Deadline Alert & Push Notification Worker (Scheduled reminders & deep-link open)
  */
 
-const SW_VERSION = 'popa-gh-pwa-v4.0.0';
+const SW_VERSION = 'popa-gh-pwa-v4.2.0';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 
-const APP_SHELL_URLS = [
+// Essential entry files cached on install so offline start_url works immediately without memory spikes
+const ENTRY_SHELL_URLS = [
   './',
   './index.html',
   './index.html?source=pwa',
-  './01_Main.html',
-  './02_Admin.html',
-  './03_Operations.html',
-  './04_Finance.html',
   './offline.html',
   './manifest.webmanifest',
-  './manifest.json',
-  './pwa-register.js',
-  './icon-192.png',
-  './icon-512.png',
-  './icon-maskable-512.png',
-  './apple-touch-icon.png',
-  './icon.svg',
-  './screenshot-wide.png',
-  './screenshot-mobile.png',
-  './popa-status-widget.json',
-  './popa-status-data.json'
+  './icon-192.png'
 ];
 
 const INLINE_OFFLINE_HTML = `<!DOCTYPE html>
@@ -133,23 +120,19 @@ async function flushOfflineSyncQueue() {
 }
 
 /* -------------------------------------------------------------------------
- * SW-1: Install & Parallel App Shell Precaching
+ * SW-1: Install & Entry Shell Precaching
  * ------------------------------------------------------------------------- */
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(SHELL_CACHE).then(async (cache) => {
-      await Promise.allSettled(
-        APP_SHELL_URLS.map(async (url) => {
-          try {
-            const resp = await fetch(url, { cache: 'reload' });
-            if (resp && resp.ok) {
-              await cache.put(url, resp);
-            }
-          } catch (_) {
-            // Skip unavailable optional URLs
+      for (const url of ENTRY_SHELL_URLS) {
+        try {
+          const resp = await fetch(url);
+          if (resp && resp.ok) {
+            await cache.put(url, resp);
           }
-        })
-      );
+        } catch (_) {}
+      }
     }).then(() => self.skipWaiting())
   );
 });

@@ -9,13 +9,20 @@
   "scope": "./",
   "scope_extensions": [
     {
-      "origin": "https://*.github.io"
-    },
-    {
+      "type": "origin",
       "origin": "https://script.google.com"
     },
     {
+      "type": "origin",
       "origin": "https://script.googleusercontent.com"
+    },
+    {
+      "type": "origin",
+      "origin": "https://docs.google.com"
+    },
+    {
+      "type": "origin",
+      "origin": "https://drive.google.com"
     }
   ],
   "display": "standalone",
