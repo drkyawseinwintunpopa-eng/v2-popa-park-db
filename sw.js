@@ -9,7 +9,7 @@
  * 6. SW-6: Deadline Alert & Push Notification Worker (Scheduled reminders & deep-link open)
  */
 
-const SW_VERSION = 'popa-gh-pwa-v3.3.0';
+const SW_VERSION = 'popa-gh-pwa-v3.4.0';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
@@ -24,8 +24,8 @@ const APP_SHELL_URLS = [
   './offline.html',
   './manifest.webmanifest',
   './pwa-register.js',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
+  './icon-192.png',
+  './icon-512.png',
   './icons/icon.svg'
 ];
 
@@ -258,8 +258,8 @@ self.addEventListener('push', (event) => {
   event.waitUntil(
     self.registration.showNotification(payload.title, {
       body: payload.body,
-      icon: './icons/icon-192.png',
-      badge: './icons/icon-192.png',
+      icon: './icon-192.png',
+      badge: './icon-192.png',
       tag: 'popa-park-deadline',
       renotify: true,
       data: { url: payload.url }

@@ -25,19 +25,19 @@
   "prefer_related_applications": false,
   "icons": [
     {
-      "src": "./icons/icon-192.png",
+      "src": "./icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-512.png",
+      "src": "./icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "./icons/icon-maskable-512.png",
+      "src": "./icon-maskable-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
@@ -45,14 +45,14 @@
   ],
   "screenshots": [
     {
-      "src": "./screenshots/screenshot-wide.png",
+      "src": "./screenshot-wide.png",
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
       "label": "ပုပ္ပားတောင်ဥယျာဉ် ပင်မစီမံခန့်ခွဲမှု ပေါ်တယ် (Desktop View)"
     },
     {
-      "src": "./screenshots/screenshot-mobile.png",
+      "src": "./screenshot-mobile.png",
       "sizes": "540x960",
       "type": "image/png",
       "form_factor": "narrow",
@@ -67,7 +67,7 @@
       "url": "./01_Main.html",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
@@ -81,7 +81,7 @@
       "url": "./02_Admin.html",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
@@ -95,7 +95,7 @@
       "url": "./03_Operations.html",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
@@ -109,7 +109,7 @@
       "url": "./04_Finance.html",
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png",
           "purpose": "any"
@@ -177,12 +177,12 @@
       "description": "နေ့စဉ်လုပ်ငန်း ကြီးကြပ်မှုနှင့် ဌာနစိတ် အကျဉ်းချုပ်",
       "tag": "popa-park-status-widget",
       "template": "popa-status-template",
-      "ms_ac_template": "./widgets/popa-status-widget.json",
-      "data": "./widgets/popa-status-data.json",
+      "ms_ac_template": "./popa-status-widget.json",
+      "data": "./popa-status-data.json",
       "type": "application/json",
       "screenshots": [
         {
-          "src": "./screenshots/screenshot-wide.png",
+          "src": "./screenshot-wide.png",
           "sizes": "1280x720",
           "type": "image/png",
           "label": "Popa Mountain Park Dashboard"
@@ -190,7 +190,7 @@
       ],
       "icons": [
         {
-          "src": "./icons/icon-192.png",
+          "src": "./icon-192.png",
           "sizes": "192x192",
           "type": "image/png"
         }
