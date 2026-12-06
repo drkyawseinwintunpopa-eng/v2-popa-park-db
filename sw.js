@@ -9,7 +9,7 @@
  * 6. SW-6: Deadline Alert & Push Notification Worker (Scheduled reminders & deep-link open)
  */
 
-const SW_VERSION = 'popa-gh-pwa-v3.1.0';
+const SW_VERSION = 'popa-gh-pwa-v3.2.0';
 const SHELL_CACHE = `${SW_VERSION}-shell`;
 const STATIC_CACHE = `${SW_VERSION}-static`;
 const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
@@ -17,10 +17,10 @@ const RUNTIME_CACHE = `${SW_VERSION}-runtime`;
 const APP_SHELL_URLS = [
   './',
   './index.html',
-  './01_Main_2.html',
-  './02_Admin_2.html',
-  './03_Operations_2.html',
-  './04_Finance_2.html',
+  './01_Main.html',
+  './02_Admin.html',
+  './03_Operations.html',
+  './04_Finance.html',
   './offline.html',
   './manifest.webmanifest',
   './pwa-register.js',
@@ -249,7 +249,7 @@ self.addEventListener('push', (event) => {
   let payload = {
     title: 'ပုပ္ပားတောင်ဥယျာဉ် - ဒေတာဘေ့စ်စနစ်',
     body: 'နေ့စဉ်လုပ်ငန်း သတိပေးချက် အသစ်ရှိပါသည်',
-    url: './01_Main_2.html'
+    url: './01_Main.html'
   };
   try {
     if (event.data) payload = { ...payload, ...event.data.json() };
@@ -269,7 +269,7 @@ self.addEventListener('push', (event) => {
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();
-  const targetUrl = (event.notification.data && event.notification.data.url) || './01_Main_2.html';
+  const targetUrl = (event.notification.data && event.notification.data.url) || './01_Main.html';
   event.waitUntil(
     self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
       for (const client of clients) {

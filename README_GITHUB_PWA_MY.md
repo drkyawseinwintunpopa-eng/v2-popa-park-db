@@ -1,58 +1,38 @@
-# GitHub Pages တွင် တင်ပြီး PWA / Android App ထုတ်ယူနည်း လမ်းညွှန်
+# GitHub Pages တွင် တင်ပြီး PWA / Android App (App Capabilities 9/9) ထုတ်ယူနည်း လမ်းညွှန်
 
-ဤ ZIP ဖိုင်ထဲတွင် သင်၏ HTML ဖိုင်များကို **GitHub Pages** ပေါ်သို့ တင်ပြီး **PWA (Progressive Web App)** နှင့် **Android APK / AAB** အဖြစ် တိုက်ရိုက်ထုတ်ယူနိုင်ရန် လိုအပ်သော ဖိုင်အားလုံးကို အဆင်သင့် ပြင်ဆင်ပေးထားပါသည်။
-
----
-
-## အဆင့် (၁) — သင်၏ HTML ဖိုင်များတွင် PWA ကုဒ် (၂) ကြောင်း ထည့်သွင်းခြင်း
-
-သင်၏ HTML ဖိုင်တိုင်း (`index.html`, `01_Main_2.html`, `02_Admin_2.html`, `03_Operations_2.html`, `04_Finance_2.html`) တွင် အောက်ပါ ၂ ချက်ကို ထည့်ပါ-
-
-1. **`<head>` အပိုင်းထဲတွင် ထည့်ရန်-**
-```html
-<link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#064e3b" />
-<link rel="apple-touch-icon" href="./icons/icon-192.png" />
-```
-
-2. **`</body>` မတိုင်မီ အောက်ဆုံးတွင် ထည့်ရန်-**
-```html
-<script src="./pwa-register.js"></script>
-```
+ဤ ZIP ဖိုင်ထဲတွင် **PWABuilder App Capabilities (9) ခု အပြည့်အစုံ** ပါဝင်ပြီး သင်၏ HTML ဖိုင်များ (`index.html`, `01_Main.html`, `02_Admin.html`, `03_Operations.html`, `04_Finance.html`) နှင့် တိုက်ရိုက် ချိတ်ဆက်နိုင်ရန် အဆင်သင့် ပြင်ဆင်ပေးထားပါသည်။
 
 ---
 
-## အဆင့် (၂) — GitHub Repository ထဲသို့ ဖိုင်များ တင်ခြင်း
-
-1. [GitHub.com](https://github.com) တွင် Repository အသစ်တစ်ခု (ဥပမာ- `popa-park-db`) ဖန်တီးပါ (**Public** ရွေးပါ)။
-2. အောက်ပါ ဖိုင်နှင့် ဖိုလ်ဒါ အားလုံးကို Repository ၏ ပင်မနေရာ (Root) ထဲသို့ Upload တင်ပါ-
-   - သင်၏ HTML ဖိုင်များ (`index.html`, `01_Main_2.html`, `02_Admin_2.html`, `03_Operations_2.html`, `04_Finance_2.html`)
-   - `.nojekyll`
-   - `manifest.webmanifest`
-   - `sw.js`
-   - `pwa-register.js`
-   - `offline.html`
-   - `icons/` ဖိုလ်ဒါ (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon.svg`)
-   - `.well-known/` ဖိုလ်ဒါ (`assetlinks.json`)
+## ၁။ ပါဝင်သော App Capabilities (9) ခု
+1. **App Shortcuts (`shortcuts`)** — App Icon ကို ဖိနှိပ်ရုံဖြင့် ပင်မ၊ စီမံ၊ လုပ်ငန်း၊ ငွေစာရင်း စာမျက်နှာများသို့ တိုက်ရိုက်ဝင်ရောက်နိုင်ခြင်း
+2. **Share Target (`share_target`)** — အခြား App များမှ စာသား/လင့်ခ်များကို ဤ App ထဲသို့ တိုက်ရိုက် Share ပို့နိုင်ခြင်း
+3. **Protocol Handlers (`protocol_handlers`)** — `web+popapark://` Custom Link များဖြင့် App ကို တိုက်ရိုက်ဖွင့်နိုင်ခြင်း
+4. **File Handlers (`file_handlers`)** — `.json`, `.csv`, `.xlsx` ဒေတာဘေ့စ်ဖိုင်များကို ဤ App ဖြင့် တိုက်ရိုက်ဖွင့်နိုင်ခြင်း
+5. **Launch Handler (`launch_handler`)** — App ကို ထပ်ခါတလဲလဲ Window အသစ်မပွင့်စေဘဲ ရှိပြီးသား Window တွင် စနစ်တကျ ဖွင့်ပေးခြင်း (`focus-existing`)
+6. **Edge Side Panel (`edge_side_panel`)** — Desktop Browser ဘေးဘက် Panel တွင် တွဲဖက်အသုံးပြုနိုင်ခြင်း
+7. **Note Taking (`note_taking`)** — Quick Note အသစ်ဖန်တီးမှု စနစ် ချိတ်ဆက်ထားခြင်း
+8. **Widgets (`widgets`)** — OS / Desktop Widget အတွက် Adaptive Card Template နှင့် Data ပါဝင်ခြင်း
+9. **Link Handling & Window Controls Overlay (`handle_links`, `display_override`, `tab_strip`)** — Link များကို App အတွင်း၌သာ ဖွင့်ပေးခြင်းနှင့် Standalone App Bar စနစ်
 
 ---
 
-## အဆင့် (၃) — GitHub Pages Link ရယူခြင်း
+## ၂။ GitHub Repository ထဲသို့ Upload တင်နည်း (HTML ဖိုင်များ ပြန်ပြင်ရန် မလိုပါ)
+သင်၏ HTML ဖိုင် ၅ ခု (`index.html`, `01_Main.html`, `02_Admin.html`, `03_Operations.html`, `04_Finance.html`) ထဲတွင် `<link rel="manifest" href="./manifest.webmanifest" />` နှင့် `./sw.js` ကုဒ်များ ထည့်သွင်းပြီးသား ဖြစ်ပါသည်။
 
-1. GitHub Repository ၏ **Settings → Pages** သို့ သွားပါ။
-2. **Build and deployment → Source** တွင် **Deploy from a branch** ကို ရွေးပါ။
-3. **Branch** တွင် `main` (သို့မဟုတ် `master`) နှင့် `/ (root)` ကို ရွေးပြီး **Save** နှိပ်ပါ။
-4. ၁ မိနစ်ခန့် စောင့်ပြီး Refresh လုပ်လိုက်ပါက သင်၏ GitHub Pages Link (ဥပမာ- `https://username.github.io/popa-park-db/`) ပေါ်လာပါမည်။
+ထို့ကြောင့် ဤ ZIP ဖိုင်ကို ဖြည် (Extract) ပြီး ရရှိလာသော အောက်ပါ ဖိုင်နှင့် ဖိုလ်ဒါ အားလုံးကို GitHub Repository ၏ **ပင်မနေရာ (Root)** ထဲသို့ Upload တင်၍ အစားထိုးလိုက်ရုံသာ ဖြစ်ပါသည်—
+- `.nojekyll`
+- `manifest.webmanifest` (နှင့် `manifest.json`)
+- `sw.js`
+- `pwa-register.js`
+- `offline.html`
+- `icons/` ဖိုလ်ဒါ (`icon-192.png`, `icon-512.png`, `icon-maskable-512.png`, `icon.svg`, `apple-touch-icon.png`)
+- `screenshots/` ဖိုလ်ဒါ (`screenshot-wide.png`, `screenshot-mobile.png`)
+- `widgets/` ဖိုလ်ဒါ (`popa-status-widget.json`, `popa-status-data.json`)
+- `.well-known/` ဖိုလ်ဒါ (`assetlinks.json`)
 
 ---
 
-## အဆင့် (၄) — GitHub Pages Link မှ PWA နှင့် Android APK ထုတ်ယူခြင်း
-
-### နည်းလမ်း (က) — ဖုန်း / ကွန်ပျူတာ Browser မှ တိုက်ရိုက် Install လုပ်ခြင်း
-- ရရှိလာသော GitHub Pages Link ကို Android Chrome သို့မဟုတ် Edge ဖြင့် ဖွင့်လိုက်ပါက ညာဘက်အောက်ခြေတွင် **"Install"** ခလုတ် ပေါ်လာမည်ဖြစ်ပြီး နှိပ်လိုက်ရုံဖြင့် App အဖြစ် သွင်းယူနိုင်ပါသည်။
-
-### နည်းလမ်း (ခ) — PWABuilder ဖြင့် Android APK / Play Store AAB ဖိုင် ထုတ်ယူခြင်း
-1. [https://www.pwabuilder.com](https://www.pwabuilder.com) သို့ သွားပါ။
-2. သင်၏ GitHub Pages Link (`https://username.github.io/popa-park-db/`) ကို ထည့်ပြီး **Start** နှိပ်ပါ။
-3. **Package for Stores → Android** ကို ရွေးပြီး **Generate Package** နှိပ်ပါက `.apk` နှင့် `.aab` ဖိုင်များကို ဒေါင်းလုဒ်ရရှိပါမည်။
-4. PWABuilder က ပေးသော `assetlinks.json` (သို့မဟုတ် SHA-256 fingerprint) ကို GitHub ပေါ်ရှိ `.well-known/assetlinks.json` ထဲသို့ ကူးထည့်ပေးလိုက်ပါက Android App ဖွင့်ချိန်တွင် အပေါ်ဘက် Browser URL Bar လုံးဝမပေါ်ဘဲ Fullscreen App အဖြစ် အလုပ်လုပ်ပါမည်။
+## ၃။ PWABuilder တွင် ပြန်လည်စစ်ဆေးခြင်း
+1. GitHub Pages တွင် Update ဖြစ်သွားပြီး ၁ မိနစ်ခန့်အကြာတွင် [https://www.pwabuilder.com](https://www.pwabuilder.com) သို့ သွားပါ။
+2. သင်၏ GitHub Pages URL ကို ထည့်ပြီး **Start** နှိပ်ပါက **App Capabilities (9/9)** အပြည့်အစုံ ပါဝင်ကြောင်း စစ်ဆေးတွေ့ရှိရပါမည်။

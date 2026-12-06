@@ -1,0 +1,200 @@
+{
+  "id": "./index.html",
+  "name": "ပုပ္ပားတောင်ဥယျာဉ် - ဒေတာဘေ့စ်စနစ်",
+  "short_name": "Popa Park DB",
+  "description": "ပုပ္ပားတောင်ဥယျာဉ် ဥယျာဉ်အုပ်ချုပ်ရေးမှူးရုံး နေ့စဉ်လုပ်ငန်းစောင့်ကြည့်ကြီးကြပ်မှုနှင့် ဌာနစိတ်ဒေတာဘေ့စ်စနစ်",
+  "lang": "my",
+  "dir": "ltr",
+  "start_url": "./index.html?source=pwa",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "window-controls-overlay",
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#042f24",
+  "theme_color": "#064e3b",
+  "categories": [
+    "productivity",
+    "business",
+    "utilities"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "./icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./screenshots/screenshot-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "ပုပ္ပားတောင်ဥယျာဉ် ပင်မစီမံခန့်ခွဲမှု ပေါ်တယ် (Desktop View)"
+    },
+    {
+      "src": "./screenshots/screenshot-mobile.png",
+      "sizes": "540x960",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "ပုပ္ပားတောင်ဥယျာဉ် ဌာနစိတ်ဒေတာဘေ့စ် (Mobile View)"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "ပင်မဒေတာဘေ့စ် (AD-Main)",
+      "short_name": "ပင်မစနစ်",
+      "description": "ပင်မကြီးကြပ်မှုနှင့် ဒေတာဘေ့စ်ဗဟိုချက်",
+      "url": "./01_Main.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "စီမံဌာနစိတ် (Admin)",
+      "short_name": "စီမံ",
+      "description": "စီမံဌာနစိတ် လုပ်ငန်းနှင့် ဒေတာဘေ့စ်",
+      "url": "./02_Admin.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "လုပ်ငန်းဌာနစိတ် (Operations)",
+      "short_name": "လုပ်ငန်း",
+      "description": "လုပ်ငန်းဌာနစိတ်နှင့် GIS စနစ်",
+      "url": "./03_Operations.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "ငွေစာရင်းဌာနစိတ် (Finance)",
+      "short_name": "ငွေစာရင်း",
+      "description": "ငွေစာရင်းဌာနစိတ် ဘဏ္ဍာရေးစနစ်",
+      "url": "./04_Finance.html",
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "share_target": {
+    "action": "./01_Main.html",
+    "method": "GET",
+    "enctype": "application/x-www-form-urlencoded",
+    "params": {
+      "title": "shared_title",
+      "text": "shared_text",
+      "url": "shared_url"
+    }
+  },
+  "protocol_handlers": [
+    {
+      "protocol": "web+popapark",
+      "url": "./01_Main.html?action=%s"
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./01_Main.html",
+      "accept": {
+        "application/json": [
+          ".json"
+        ],
+        "text/csv": [
+          ".csv"
+        ],
+        "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": [
+          ".xlsx"
+        ]
+      }
+    }
+  ],
+  "launch_handler": {
+    "client_mode": [
+      "focus-existing",
+      "auto"
+    ]
+  },
+  "edge_side_panel": {
+    "preferred_width": 420
+  },
+  "note_taking": {
+    "new_note_url": "./01_Main.html?action=new-note"
+  },
+  "handle_links": "preferred",
+  "tab_strip": {
+    "home_tab": {
+      "url": "./index.html"
+    },
+    "new_tab_button": {
+      "url": "./01_Main.html"
+    }
+  },
+  "widgets": [
+    {
+      "name": "ပုပ္ပားတောင်ဥယျာဉ် အခြေအနေပြ Widget",
+      "short_name": "Popa Status",
+      "description": "နေ့စဉ်လုပ်ငန်း ကြီးကြပ်မှုနှင့် ဌာနစိတ် အကျဉ်းချုပ်",
+      "tag": "popa-park-status-widget",
+      "template": "popa-status-template",
+      "ms_ac_template": "./widgets/popa-status-widget.json",
+      "data": "./widgets/popa-status-data.json",
+      "type": "application/json",
+      "screenshots": [
+        {
+          "src": "./screenshots/screenshot-wide.png",
+          "sizes": "1280x720",
+          "label": "Popa Mountain Park Dashboard"
+        }
+      ],
+      "icons": [
+        {
+          "src": "./icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ]
+}
