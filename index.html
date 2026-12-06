@@ -382,7 +382,7 @@
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: stretch;
       justify-content: space-between;
       gap: 2rem;
     }
@@ -557,7 +557,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-end;
-      gap: 0.9rem;
+      justify-content: space-between;
+      gap: 1rem;
       flex-shrink: 0;
     }
 
@@ -1393,6 +1394,179 @@
       }
     }
   
+
+    /* ===================================================================== */
+    /* TRANSPARENT GLASSMORPHIC TOP-RIGHT CALENDAR WIDGET                    */
+    /* ===================================================================== */
+    .hero-calendar {
+      width: 315px;
+      max-width: 100%;
+      padding: 1rem 1.15rem 1.05rem;
+      border-radius: 18px;
+      background: linear-gradient(145deg, rgba(4, 24, 18, 0.46) 0%, rgba(6, 48, 36, 0.36) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow:
+        0 14px 34px rgba(0, 0, 0, 0.26),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      color: #ffffff;
+      user-select: none;
+    }
+
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.45rem;
+      margin-bottom: 0.65rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .cal-title-group {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .cal-month-year {
+      font-family: "Inter", "Noto Sans Myanmar", sans-serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 0.01em;
+      text-shadow: 0 1px 6px rgba(0, 0, 0, 0.4);
+    }
+
+    .cal-today-sub {
+      font-family: "Inter", "Noto Sans Myanmar", sans-serif;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #fde68a;
+      margin-top: 0.1rem;
+    }
+
+    .cal-nav {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.28rem;
+      flex-shrink: 0;
+    }
+
+    .cal-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ecfdf5;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Inter", sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+    }
+
+    .cal-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.20);
+      border-color: rgba(251, 191, 36, 0.55);
+      transform: translateY(-1px);
+    }
+
+    .cal-today-btn {
+      height: 26px;
+      padding: 0 0.52rem;
+      border-radius: 8px;
+      border: 1px solid rgba(96, 165, 250, 0.55);
+      background: rgba(37, 99, 235, 0.34);
+      color: #dbeafe;
+      font-family: "Inter", "Noto Sans Myanmar", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .cal-today-btn:hover {
+      background: rgba(37, 99, 235, 0.56);
+      border-color: #93c5fd;
+      color: #ffffff;
+    }
+
+    .cal-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+      margin-bottom: 0.32rem;
+      text-align: center;
+    }
+
+    .cal-weekday {
+      font-family: "Inter", sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      color: #a7f3d0;
+      padding: 0.18rem 0;
+    }
+
+    .cal-weekday.is-sun {
+      color: #fca5a5;
+    }
+
+    .cal-days {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 4px;
+    }
+
+    .cal-day {
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 7px;
+      font-family: "Inter", sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: rgba(248, 253, 250, 0.94);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, transform 0.16s ease, border-color 0.16s ease;
+    }
+
+    .cal-day:not(.is-empty):not(.is-today):hover {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.25);
+    }
+
+    .cal-day.is-empty {
+      background: transparent;
+      pointer-events: none;
+    }
+
+    .cal-day.is-weekend:not(.is-today) {
+      color: #fde68a;
+    }
+
+    /* Today highlighted nicely as a crisp blue square area */
+    .cal-day.is-today {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      font-weight: 800;
+      border-radius: 6px;
+      border: 1.5px solid #93c5fd;
+      box-shadow:
+        0 4px 12px rgba(37, 99, 235, 0.55),
+        0 0 0 2px rgba(59, 130, 246, 0.30);
+      transform: scale(1.04);
+    }
+
     /* === Android PWA Install Button & Update Toast === */
     .pwa-install-btn {
       display: none;
@@ -1579,6 +1753,30 @@
       </div>
 
       <div class="hero-aside">
+        <!-- Transparent Top-Right Corner Calendar -->
+        <aside class="hero-calendar" aria-label="Monthly Calendar">
+          <div class="cal-header">
+            <div class="cal-title-group">
+              <span class="cal-month-year" id="calMonthYear">December 2026</span>
+              <span class="cal-today-sub" id="calTodayLabel">Today</span>
+            </div>
+            <div class="cal-nav">
+              <button type="button" class="cal-today-btn" id="calTodayBtn" title="Go to Today">Today</button>
+              <button type="button" class="cal-nav-btn" id="calPrevBtn" aria-label="Previous Month" title="Previous Month">&lsaquo;</button>
+              <button type="button" class="cal-nav-btn" id="calNextBtn" aria-label="Next Month" title="Next Month">&rsaquo;</button>
+            </div>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span class="cal-weekday is-sun">Su</span>
+            <span class="cal-weekday">Mo</span>
+            <span class="cal-weekday">Tu</span>
+            <span class="cal-weekday">We</span>
+            <span class="cal-weekday">Th</span>
+            <span class="cal-weekday">Fr</span>
+            <span class="cal-weekday">Sa</span>
+          </div>
+          <div class="cal-days" id="calDaysGrid"></div>
+        </aside>
         <div class="developer-card" aria-label="Developer Credit">
           <div class="developer-icon" aria-hidden="true">
             <svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
@@ -2271,6 +2469,120 @@
           try { localStorage.setItem(recentKey, link.getAttribute('data-track')); } catch (_) {}
         });
       });
+
+
+      // 6. Transparent Hero Corner Calendar (Highlights Today with Blue Square)
+      const calMonthYear = document.getElementById('calMonthYear');
+      const calTodayLabel = document.getElementById('calTodayLabel');
+      const calDaysGrid = document.getElementById('calDaysGrid');
+      const calPrevBtn = document.getElementById('calPrevBtn');
+      const calNextBtn = document.getElementById('calNextBtn');
+      const calTodayBtn = document.getElementById('calTodayBtn');
+
+      const monthNamesEn = [
+        'January', 'February', 'March', 'April', 'May', 'June',
+        'July', 'August', 'September', 'October', 'November', 'December'
+      ];
+      const monthNamesMy = [
+        'ဇန်နဝါရီ', 'ဖေဖော်ဝါရီ', 'မတ်', 'ဧပြီ', 'မေ', 'ဇွန်',
+        'ဇူလိုင်', 'ဩဂုတ်', 'စက်တင်ဘာ', 'အောက်တိုဘာ', 'နိုဝင်ဘာ', 'ဒီဇင်ဘာ'
+      ];
+
+      let calViewDate = new Date();
+      let lastRenderedDayKey = '';
+
+      function renderHeroCalendar() {
+        if (!calDaysGrid || !calMonthYear) return;
+        const now = new Date();
+        const todayY = now.getFullYear();
+        const todayM = now.getMonth();
+        const todayD = now.getDate();
+        lastRenderedDayKey = `${todayY}-${todayM}-${todayD}`;
+
+        const viewY = calViewDate.getFullYear();
+        const viewM = calViewDate.getMonth();
+        const isEn = htmlEl.getAttribute('data-lang') === 'en';
+
+        calMonthYear.textContent = isEn
+          ? `${monthNamesEn[viewM]} ${viewY}`
+          : `${monthNamesMy[viewM]} ${viewY}`;
+
+        if (calTodayLabel) {
+          const fullToday = now.toLocaleDateString('en-GB', {
+            weekday: 'short',
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
+          });
+          calTodayLabel.textContent = isEn ? `Today: ${fullToday}` : `ယနေ့ • ${fullToday}`;
+        }
+        if (calTodayBtn) {
+          calTodayBtn.textContent = isEn ? 'Today' : 'ယနေ့';
+        }
+
+        const firstWeekday = new Date(viewY, viewM, 1).getDay();
+        const daysInMonth = new Date(viewY, viewM + 1, 0).getDate();
+
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < firstWeekday; i++) {
+          const emptyCell = document.createElement('span');
+          emptyCell.className = 'cal-day is-empty';
+          frag.appendChild(emptyCell);
+        }
+
+        for (let d = 1; d <= daysInMonth; d++) {
+          const cell = document.createElement('span');
+          const dow = (firstWeekday + d - 1) % 7;
+          const isToday = viewY === todayY && viewM === todayM && d === todayD;
+
+          let cls = 'cal-day';
+          if (dow === 0 || dow === 6) cls += ' is-weekend';
+          if (isToday) cls += ' is-today';
+          cell.className = cls;
+          cell.textContent = String(d);
+          if (isToday) {
+            cell.setAttribute('aria-current', 'date');
+            cell.title = isEn ? 'Today' : 'ယနေ့ (Today)';
+          }
+          frag.appendChild(cell);
+        }
+
+        calDaysGrid.innerHTML = '';
+        calDaysGrid.appendChild(frag);
+      }
+
+      if (calPrevBtn) {
+        calPrevBtn.addEventListener('click', () => {
+          calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1);
+          renderHeroCalendar();
+        });
+      }
+      if (calNextBtn) {
+        calNextBtn.addEventListener('click', () => {
+          calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1);
+          renderHeroCalendar();
+        });
+      }
+      if (calTodayBtn) {
+        calTodayBtn.addEventListener('click', () => {
+          calViewDate = new Date();
+          renderHeroCalendar();
+        });
+      }
+
+      langBtns.forEach(btn => {
+        btn.addEventListener('click', renderHeroCalendar);
+      });
+
+      renderHeroCalendar();
+      setInterval(() => {
+        const now = new Date();
+        const key = `${now.getFullYear()}-${now.getMonth()}-${now.getDate()}`;
+        if (key !== lastRenderedDayKey) {
+          calViewDate = new Date(now.getFullYear(), now.getMonth(), 1);
+          renderHeroCalendar();
+        }
+      }, 30000);
 
       // 5. Quick Keyboard Shortcuts (1-4, Numpad 1-4, and Myanmar digits ၁-၄)
       const keyNormalizeMap = {
