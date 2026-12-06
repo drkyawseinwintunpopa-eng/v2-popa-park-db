@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "mm.gov.popapark.db",
+      "sha256_cert_fingerprints": [
+        "30:35:7C:EE:06:50:A3:AD:8F:30:B9:FB:81:68:F9:77:ED:9C:14:FD:D7:38:EC:10:0A:A5:6C:98:D7:C1:B4:D7"
+      ]
+    }
+  }
+]
